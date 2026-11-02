@@ -9,10 +9,10 @@ class Block(pygame.sprite.Sprite):
         self.image = pygame.image.load("block.png")
         self.rect = self.image.get_rect()
         
-        block_x = [0,64,128,192,256,]
+        block_x = [0,64,128,192,256]
         #block_x = [for _ in range(9):]
         
-        self.rect.bottom = (random.choice(),0)
+        self.rect.midbottom = (random.choice(block_x),0)
         
         self.vy = 2
         self.vx = 0
