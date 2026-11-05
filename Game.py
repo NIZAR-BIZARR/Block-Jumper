@@ -15,13 +15,30 @@ player = Player(320, 100) # Start the player near the top middle
 blocks = pygame.sprite.Group()
 
 # a statring block
-start_block = Block(300)
+start_block = Block(100)
 start_block.rect.centerx = 320
-blocks.add(start_block)
+blocks.add(start_block) # add the start block to the rest of blocks
 
 # Timer for spawning blocks
 SPAWN_BLOCK_EVENT = pygame.USEREVENT + 1
 pygame.time.set_timer(SPAWN_BLOCK_EVENT, 1200) # spawn a block every 1.2 sec
+
+
+#Start screen loop:
+running = True
+while running:
+    
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit  #
+            exit(0)      #quiot completley
+        
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            running = False
+
+
+
+
 
 #Main game loop:
 running = True
@@ -79,6 +96,6 @@ while running:
     player.draw(screen)
         
     pygame.display.flip()
-    clock.tick(60) # 60 frames per sec
+    clock.tick(80) # 80 frames per sec
     
 pygame.quit()
