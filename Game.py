@@ -8,10 +8,13 @@ screen = pygame.display.set_mode((640, 640))
 pygame.display.set_caption("King of the sky")
 clock = pygame.time.Clock()
 
+startpage = pygame.image.load("startup.png").convert()
 background = pygame.image.load("background.png").convert() # make it draw faster
+
 
 # create Player
 player = Player(320, 100) # Start the player near the top middle
+player2 = Player(320, 100)# Start the player2 near the top middle
 blocks = pygame.sprite.Group()
 
 # a statring block
@@ -35,6 +38,10 @@ while running:
         
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             running = False
+            
+        
+    screen.blit(startpage,(0,0))
+    pygame.display.flip()
 
 
 
@@ -54,36 +61,27 @@ while running:
             
         # player controls    
         player.handle_event(event)
+        player2.handle_event2(event)
         
         # UPDATES:
-    player.update()
     blocks.update()
-        
+    player.update(blocks)
+    player2.update(blocks)
+         
     #Remove blocks that have fallen
     for block in blocks:
         if block.rect.top > 640:
             block.kill()
-            
-    # To check if the player is touching the block:
-    hit_blocks = pygame.sprite.spritecollide(player, blocks, False)
-    
-    if hit_blocks:
-         
-        # Only land on the block if the player is falling down vy>0
-        # so he doesn't teleport if he hits it from bottom
-        if player.vy > 0: 
-            player.rect.bottom = hit_blocks[0].rect.top #player on block
-            player.vy = hit_blocks[0].vy              # player match block speed  
-            player.on_ground = True                   # allow to jump
-
-    else:
-        # If player is touching a block
-        player.on_ground = False
+     
         
-        # player fall and lose
+        # player fall and lose  ## maybe add to update
     if player.rect.top > 640:
         print("Game Over!")
         running = False
+     # player2 fall and lose
+    if player2.rect.top > 640:
+        print("Game Over!")
+        running = False   
         
     # draw background first  
     screen.blit(background, (0,0))
@@ -94,6 +92,7 @@ while running:
         
         # draw player last to he appear on top of block
     player.draw(screen)
+    player2.draw(screen)
         
     pygame.display.flip()
     clock.tick(80) # 80 frames per sec
