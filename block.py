@@ -4,7 +4,7 @@ import random
 
 class Block(pygame.sprite.Sprite):
     
-    def __init__(self):
+    def __init__(self, x, y):
         
         self.image = pygame.image.load("block.png")
         self.rect = self.image.get_rect()
