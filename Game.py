@@ -13,8 +13,8 @@ background = pygame.image.load("background.png").convert() # make it draw faster
 
 
 # create Player
-player = Player(320, 100) # Start the player near the top middle
-player2 = Player(320, 100)# Start the player2 near the top middle
+player = Player(320, 100, player1=True) # Start the player near the top middle --> add the use_arrow = True/False
+player2 = Player(320, 100, player1=False)# Start the player2 near the top middle
 blocks = pygame.sprite.Group()
 
 # a statring block
@@ -44,9 +44,6 @@ while running:
     pygame.display.flip()
 
 
-
-
-
 #Main game loop:
 running = True
 while running:
@@ -61,9 +58,9 @@ while running:
             
         # player controls    
         player.handle_event(event)
-        player2.handle_event2(event)
+        player2.handle_event(event)
         
-        # UPDATES:
+        # UPDATES:a
     blocks.update()
     player.update(blocks)
     player2.update(blocks)
@@ -74,14 +71,11 @@ while running:
             block.kill()
      
         
-        # player fall and lose  ## maybe add to update
-    if player.rect.top > 640:
+        # both players fall and lose  ## maybe add to update
+    if player.rect.top > 640 and player2.rect.top > 640:
         print("Game Over!")
         running = False
-     # player2 fall and lose
-    if player2.rect.top > 640:
-        print("Game Over!")
-        running = False   
+       
         
     # draw background first  
     screen.blit(background, (0,0))
@@ -95,6 +89,6 @@ while running:
     player2.draw(screen)
         
     pygame.display.flip()
-    clock.tick(80) # 80 frames per sec
+    clock.tick(60) # 60 frames per sec
     
 pygame.quit()

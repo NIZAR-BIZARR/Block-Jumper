@@ -1,10 +1,23 @@
 import pygame
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self, x, y):
+    def __init__(self, x, y, player1):
         super().__init__()
         
-        self.image = pygame.image.load("player.png").convert_alpha()
+        if player1:
+            self.left_key = pygame.K_LEFT
+            self.right_key = pygame.K_RIGHT
+            self.up_key = pygame.K_UP
+        else:
+            self.left_key = pygame.K_a
+            self.right_key = pygame.K_d
+            self.up_key = pygame.K_w
+        
+        if player1:
+            self.image = pygame.image.load("player.png").convert_alpha()
+        else:
+            self.image = pygame.image.load("fire_slime.png").convert_alpha()
+        
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
         
@@ -20,43 +33,22 @@ class Player(pygame.sprite.Sprite):
         
         if event.type == pygame.KEYDOWN:
             
-            if event.key == pygame.K_LEFT:
+            if event.key == self.left_key: # insted of pygame.K_LEFT we use this self to make it easier
                 self.vx = -self.speed
-            if event.key == pygame.K_RIGHT:
+            if event.key == self.right_key:
                 self.vx = self.speed
-            if event.key == pygame.K_UP:
+            if event.key == self.up_key:
                 
                 if self.on_ground:
                     self.vy = self.jump_power
                     self.on_ground = False
                 
         if event.type == pygame.KEYUP:
-            if event.key == pygame.K_LEFT and self.vx < 0:
+            if event.key == self.left_key and self.vx < 0:
                 self.vx = 0
-            if event.key == pygame.K_RIGHT and self.vx > 0:
+            if event.key == self.right_key and self.vx > 0:
                 self.vx = 0
                 
-      # FOR PLAYER 2
-      
-    def handle_event2(self, event):
-        
-        if event.type == pygame.KEYDOWN:
-            
-            if event.key == pygame.K_a:
-                self.vx = -self.speed
-            if event.key == pygame.K_d:
-                self.vx = self.speed
-            if event.key == pygame.K_w:
-                
-                if self.on_ground:
-                    self.vy = self.jump_power
-                    self.on_ground = False
-                
-        if event.type == pygame.KEYUP:
-            if event.key == pygame.K_a and self.vx < 0:
-                self.vx = 0
-            if event.key == pygame.K_d and self.vx > 0:
-                self.vx = 0
                 
                 
     def update(self, blocks):
