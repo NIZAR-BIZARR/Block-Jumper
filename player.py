@@ -20,7 +20,7 @@ class Player(pygame.sprite.Sprite):
         
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
-        
+        self.score = 0
         self.vx = 0
         self.vy = 0
         self.speed = 5
@@ -51,7 +51,7 @@ class Player(pygame.sprite.Sprite):
                 
                 
                 
-    def update(self, blocks):
+    def update(self, blocks, framcount):
 
         self.vy += self.gravity
         
@@ -80,6 +80,12 @@ class Player(pygame.sprite.Sprite):
         else:
             # If player is touching a block
             self.on_ground = False
+        
+        if framcount%60 == 0:
+            self.score +=1
+            print(self.score)
+        #print((pygame.time.get_ticks()//4000)) #/1000 to make it into seconds ## forget about it.
+        
         
     def draw(self, screen):
         screen.blit(self.image, self.rect)

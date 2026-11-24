@@ -8,8 +8,11 @@ screen = pygame.display.set_mode((640, 640))
 pygame.display.set_caption("King of the sky")
 clock = pygame.time.Clock()
 
+score_font = pygame.font.Font(None, 40) # score font
+
 startpage = pygame.image.load("startup.png").convert()
 background = pygame.image.load("background.png").convert() # make it draw faster
+endpage = pygame.image.load("endpage.png").convert()
 
 
 # create Player
@@ -46,11 +49,14 @@ while running:
 
 #Main game loop:
 running = True
+framcount = 0
 while running:
     
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            running = False
+            pygame.quit  #
+            exit(0)
+            
             
        # if the time goes off spawn a block at y = -50
         if event.type == SPAWN_BLOCK_EVENT:
@@ -61,9 +67,10 @@ while running:
         player2.handle_event(event)
         
         # UPDATES:a
+    framcount +=1
     blocks.update()
-    player.update(blocks)
-    player2.update(blocks)
+    player.update(blocks, framcount)
+    player2.update(blocks, framcount)
          
     #Remove blocks that have fallen
     for block in blocks:
@@ -87,8 +94,23 @@ while running:
         # draw player last to he appear on top of block
     player.draw(screen)
     player2.draw(screen)
+    
+    score_text = score_font.render(f"Score: {player.update(blocks, framcount)}", True, (0, 0, 0))
+    score_rect = score_text.get_rect(topright=(620, 20))
+    screen.blit(score_text, score_rect)
         
     pygame.display.flip()
     clock.tick(60) # 60 frames per sec
+    
+    
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+    
+    screen.blit(endpage,(0,0))
+    pygame.display.flip()
+    
     
 pygame.quit()
