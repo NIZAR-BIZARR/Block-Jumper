@@ -17,6 +17,11 @@ class Player(pygame.sprite.Sprite):
             self.image = pygame.image.load("player.png").convert_alpha()
         else:
             self.image = pygame.image.load("fire_slime.png").convert_alpha()
+            
+        # sound effect:
+        self.jump_sound = pygame.mixer.Sound("Jump.mp3")
+        self.jump_sound.set_volume(0.5)
+            
         
         self.rect = self.image.get_rect()
         self.rect.center = (x, y)
@@ -42,6 +47,7 @@ class Player(pygame.sprite.Sprite):
                 if self.on_ground:
                     self.vy = self.jump_power
                     self.on_ground = False
+                    self.jump_sound.play()
                 
         if event.type == pygame.KEYUP:
             if event.key == self.left_key and self.vx < 0:

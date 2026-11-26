@@ -2,18 +2,19 @@ from block import *
 from player import *
 import random
 import pygame
-
+# window stuff
 pygame.init() 
 screen = pygame.display.set_mode((640, 640))
 pygame.display.set_caption("King of the sky")
 clock = pygame.time.Clock()
-
+# score Font
 score_font = pygame.font.Font(None, 40) # score font
-
+# backgrounds
 startpage = pygame.image.load("startup.png").convert()
 background = pygame.image.load("background.png").convert() # make it draw faster
 endpage = pygame.image.load("endpage.png").convert()
-
+#sounds
+gg_sound = pygame.mixer.Sound("gameover.mp3")
 
 # create Player
 player = Player(320, 100, player1=True) # Start the player near the top middle --> add the use_arrow = True/False
@@ -36,7 +37,7 @@ while running:
     
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            pygame.quit  #
+            pygame.quit()  #
             exit(0)      #quiot completley
         
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
@@ -47,6 +48,11 @@ while running:
     pygame.display.flip()
 
 
+# Back ground music.
+pygame.mixer.music.load("BG.mp3")
+pygame.mixer.music.set_volume(0.3)
+pygame.mixer.music.play(-1) # -1 makes it loop forever
+
 #Main game loop:
 running = True
 framcount = 0
@@ -54,7 +60,7 @@ while running:
     
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            pygame.quit  #
+            pygame.quit()  #
             exit(0)
             
             
@@ -95,14 +101,16 @@ while running:
     player.draw(screen)
     player2.draw(screen)
     
-    score_text = score_font.render(f"Score: {player.update(blocks, framcount)}", True, (0, 0, 0))
+    score_text = score_font.render(f"Score: {player.score}", True, (0, 0, 0)) # to call the score counter
     score_rect = score_text.get_rect(topright=(620, 20))
     screen.blit(score_text, score_rect)
         
     pygame.display.flip()
     clock.tick(60) # 60 frames per sec
     
-    
+pygame.mixer.music.stop() # stop the BG music to play the death sound    
+gg_sound.play() # death sound(out of the loop to not play 60fps)
+
 running = True
 while running:
     for event in pygame.event.get():
