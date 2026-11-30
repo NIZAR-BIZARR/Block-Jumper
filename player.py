@@ -28,9 +28,10 @@ class Player(pygame.sprite.Sprite):
         self.score = 0
         self.vx = 0
         self.vy = 0
-        self.speed = 5
+        self.speed = 7
         self.gravity = 0.8
         self.jump_power = -20
+        self.jump_buffer = 0 # to fix the "Jump buffering"
         
         self.on_ground = False
         
@@ -41,14 +42,10 @@ class Player(pygame.sprite.Sprite):
             if event.key == self.left_key: # insted of pygame.K_LEFT we use this self to make it easier
                 self.vx = -self.speed
             if event.key == self.right_key:
-                self.vx = self.speed
-            if event.key == self.up_key:
-                
-                if self.on_ground:
-                    self.vy = self.jump_power
-                    self.on_ground = False
-                    self.jump_sound.play()
-                
+                self.vx = self.speed       
+            if event.key == self.up_key: 
+                self.jump_buffer = 6 # to remember the press
+         
         if event.type == pygame.KEYUP:
             if event.key == self.left_key and self.vx < 0:
                 self.vx = 0
@@ -81,11 +78,18 @@ class Player(pygame.sprite.Sprite):
                 self.rect.bottom = hit_blocks[0].rect.top #player on block
                 self.vy = hit_blocks[0].vy              # player match block speed  
                 self.on_ground = True# allow to jump
-                
-     
         else:
             # If player is touching a block
             self.on_ground = False
+        
+        if self.jump_buffer > 0:
+            self.jump_buffer -=1
+            if self.on_ground:
+                self.vy = self.jump_power
+                self.on_ground = False
+                self.jump_sound.play()
+                self.jump_buffer = 0
+                
         
         # counting time in minutes
         if framcount%60 == 0:
