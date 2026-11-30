@@ -15,7 +15,7 @@ class Block(pygame.sprite.Sprite):
         self.rect.x = random.choice(block_columns)
         self.rect.y = y
         
-        self.vy = 2
+        self.vy = 3
     
     def update(self):
         

@@ -27,7 +27,7 @@ blocks.add(start_block) # add the start block to the rest of blocks
 
 # Timer for spawning blocks
 SPAWN_BLOCK_EVENT = pygame.USEREVENT + 1
-pygame.time.set_timer(SPAWN_BLOCK_EVENT, 1200) # spawn a block every 1.2 sec
+pygame.time.set_timer(SPAWN_BLOCK_EVENT, 800) # spawn a block every 1.2 sec
 
 # start screen buttons and text(options):
 
@@ -82,6 +82,9 @@ pygame.mixer.music.load("BG.mp3")
 pygame.mixer.music.set_volume(0.3)
 pygame.mixer.music.play(-1) # -1 makes it loop forever
 
+scroll_y = 0 # tracks world shift
+SCROLL_TRIGGER = 200 # player cant go above the screen height
+
 #Main game loop:
 running = True
 framcount = 0
@@ -106,6 +109,16 @@ while running:
     blocks.update()
     player.update(blocks, framcount)
     player2.update(blocks, framcount)
+    
+    highest_top = min(player.rect.top, player2.rect.top)
+    
+    if highest_top < SCROLL_TRIGGER:
+        diff = SCROLL_TRIGGER - highest_top
+        scroll_y += diff
+        player.rect.y += diff
+        player2.rect.y += diff
+        for block in blocks:
+            block.rect.y += diff
          
     #Remove blocks that have fallen
     for block in blocks:
