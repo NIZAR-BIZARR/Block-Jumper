@@ -1,7 +1,7 @@
 from block import *
 from player import *
 import pygame
-# window stuff
+# Window 
 pygame.init() 
 screen = pygame.display.set_mode((640, 640))
 pygame.display.set_caption("Block jumper")
