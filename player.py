@@ -87,12 +87,11 @@ class Player(pygame.sprite.Sprite):
             # If player is touching a block
             self.on_ground = False
         
+        # counting time in minutes
         if framcount%60 == 0:
             self.score +=1
-            print(self.score)
-        #print((pygame.time.get_ticks()//4000)) #/1000 to make it into seconds ## forget about it.
-        
-        
+            
+
     def draw(self, screen):
         screen.blit(self.image, self.rect)
     

@@ -1,16 +1,15 @@
 from block import *
 from player import *
-import random
 import pygame
 # window stuff
 pygame.init() 
 screen = pygame.display.set_mode((640, 640))
-pygame.display.set_caption("King of the sky")
+pygame.display.set_caption("Block jumper")
 clock = pygame.time.Clock()
 # score Font
-score_font = pygame.font.Font(None, 40) # score font
+score_font = pygame.font.Font("Ka1.ttf", 20) 
 # backgrounds
-startpage = pygame.image.load("startup.png").convert()
+startpage = pygame.image.load("startpage.jpg").convert()
 background = pygame.image.load("background.png").convert() # make it draw faster
 endpage = pygame.image.load("endpage.png").convert()
 #sounds
@@ -22,33 +21,63 @@ player2 = Player(320, 100, player1=False)# Start the player2 near the top middle
 blocks = pygame.sprite.Group()
 
 # a statring block
-start_block = Block(100)
-start_block.rect.centerx = 320
+start_block = Block(100) # height cordinates
+start_block.rect.centerx = 320 # x cordinates
 blocks.add(start_block) # add the start block to the rest of blocks
 
 # Timer for spawning blocks
 SPAWN_BLOCK_EVENT = pygame.USEREVENT + 1
 pygame.time.set_timer(SPAWN_BLOCK_EVENT, 1200) # spawn a block every 1.2 sec
 
+# start screen buttons and text(options):
+
+menu_font = pygame.font.Font("Ka1.ttf",50)
+
+                            ## Invisible click zones To dettect click ## 
+# button rectangles(width = 200, height = 60) and center them
+start_rect = pygame.Rect(0,0,200,60) # creates a invisble box for the start button text
+start_rect.center = (320,400) # x,y
+
+quit_rect = pygame.Rect(0,0,200,60) # creates a invisble box for the quit button text
+quit_rect.center= (320,520) # x,y
+
+                            ## Visible button labels ##
+# button labels centered in the buttons
+start_text = menu_font.render("START", True, (255, 255, 255)) 
+start_text_rect = start_text.get_rect(center=start_rect.center) # this helps the text move with the button
+
+quit_text = menu_font.render("QUIT", True, (255, 255, 255))
+quit_text_rect = quit_text.get_rect(center=quit_rect.center) # this helps the text move with the button
 
 #Start screen loop:
 running = True
 while running:
-    
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            pygame.quit()  #
-            exit(0)      #quiot completley
+            pygame.quit()  
+            exit(0)      #quit completley
         
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            running = False
+        
+        # Check for a left mouse click (button 1). We use ht Invisible boxes here
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if start_rect.collidepoint(event.pos):
+                running = False # Exits menu loop and starts the game
+            if quit_rect.collidepoint(event.pos):
+                pygame.quit()   # Closes the game completely
+                exit(0)
             
-        
+     # draw startpage  
     screen.blit(startpage,(0,0))
+    # draw START button
+    screen.blit(start_text, start_text_rect)
+    # draw QUIT button
+    screen.blit(quit_text, quit_text_rect)
+    
     pygame.display.flip()
+    clock.tick(60)
 
 
-# Back ground music.
+# Background music.
 pygame.mixer.music.load("BG.mp3")
 pygame.mixer.music.set_volume(0.3)
 pygame.mixer.music.play(-1) # -1 makes it loop forever
@@ -72,7 +101,7 @@ while running:
         player.handle_event(event)
         player2.handle_event(event)
         
-        # UPDATES:a
+        # UPDATES:
     framcount +=1
     blocks.update()
     player.update(blocks, framcount)
