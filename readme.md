@@ -35,3 +35,5 @@ The Walls Are Hard: You can't cross to left or right the window(File: player, li
 Muzak: Music in the background!(File: Game, line: 81...)
 
 Main Menu: I have a main menu with Start or Quit options(File: Game, line: 72...)
+
+Helping Hand: I helped my friend with jumping physics m293942@usna.edu
